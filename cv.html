@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Nicolas Lescop</title>
+    <meta name="description" content="CV de Nicolas Lescop, Engineering Manager & Lead Dev Fullstack, 15 ans d'expérience web.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        :root {
+            --bg: #07080c; --surface: rgba(255,255,255,0.035); --surface-hover: rgba(255,255,255,0.07);
+            --border: rgba(255,255,255,0.08); --text: #f4f4f6; --muted: #8b8d98;
+            --a1: #7c5cff; --a2: #22d3ee; --a3: #f472b6;
+            --grad: linear-gradient(120deg, var(--a1), var(--a2) 55%, var(--a3));
+        }
+        html { -webkit-font-smoothing: antialiased; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 2rem 1rem 3rem; overflow-x: hidden; }
+
+        .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .aurora { position: absolute; width: 140vmax; height: 140vmax; left: 50%; top: -70vmax; translate: -50% 0;
+            background: conic-gradient(from 0deg, transparent 0 20%, rgba(124,92,255,.35), rgba(34,211,238,.25), rgba(244,114,182,.25), transparent 70% 100%);
+            filter: blur(90px); opacity: .45; animation: rotate 40s linear infinite; }
+        .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 22px 22px;
+            mask-image: radial-gradient(ellipse 60% 50% at 50% 20%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 20%, #000 30%, transparent 75%); }
+        @keyframes rotate { to { rotate: 360deg; } }
+
+        main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+        .reveal { animation: up .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+        @keyframes up { from { opacity: 0; transform: translateY(16px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; gap: .5rem; }
+        .btn { display: inline-flex; align-items: center; gap: .45rem; font-size: .82rem; font-weight: 500; color: var(--text); text-decoration: none;
+            padding: .55rem .95rem; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; font-family: inherit;
+            transition: background .25s ease, transform .25s ease; }
+        .btn:hover { background: var(--surface-hover); transform: translateY(-1px); }
+        .btn:focus-visible { outline: 2px solid var(--a2); outline-offset: 3px; }
+
+        header.hero { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 2.5rem; }
+        .avatar-ring { width: 96px; height: 96px; flex-shrink: 0; border-radius: 50%; padding: 3px; background: var(--grad); }
+        .avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg); display: block; }
+        h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+        .title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; margin-top: .3rem;
+            background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .info { color: var(--muted); font-size: .85rem; margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+
+        section { margin-bottom: 2.5rem; }
+        h2 { font-family: 'Space Grotesk', sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+            display: flex; align-items: center; gap: .75rem; margin-bottom: 1.1rem; }
+        h2::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.25rem 1.35rem; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .about p + p { margin-top: .7rem; }
+        .about p { color: #d4d5dc; line-height: 1.65; font-size: .95rem; }
+
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-top: .9rem; }
+        .stat { text-align: center; padding: 1rem .5rem; }
+        .stat b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700;
+            background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .stat span { font-size: .75rem; color: var(--muted); }
+
+        .timeline { position: relative; padding-left: 1.5rem; }
+        .timeline::before { content: ''; position: absolute; left: 5px; top: .6rem; bottom: .6rem; width: 2px; border-radius: 2px;
+            background: linear-gradient(var(--a1), var(--a2), transparent); opacity: .6; }
+        .job { position: relative; margin-bottom: .75rem; }
+        .job::before { content: ''; position: absolute; left: calc(-1.5rem + 1px); top: 1.45rem; width: 10px; height: 10px; border-radius: 50%;
+            background: var(--bg); border: 2px solid var(--a2); }
+        .job--current::before { background: var(--a2); box-shadow: 0 0 0 4px rgba(34,211,238,.18); }
+        .job__head { display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; align-items: baseline; }
+        .job__company { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; }
+        .job__dates { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+        .role { margin-top: .55rem; }
+        .role__title { font-weight: 600; font-size: .92rem; }
+        .role__meta { font-size: .78rem; color: var(--muted); margin-top: .1rem; }
+        .badge { display: inline-block; font-size: .65rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: .15rem .5rem; border-radius: 99px;
+            background: rgba(52,211,153,.12); color: #34d399; border: 1px solid rgba(52,211,153,.25); margin-left: .4rem; vertical-align: middle; }
+        .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .7rem; }
+        .chip { font-size: .7rem; padding: .25rem .6rem; border-radius: 99px; background: rgba(255,255,255,.04); border: 1px solid var(--border); color: #c9cad3; }
+
+        .bullets { margin: .65rem 0 0 1.05rem; color: #c9cad3; font-size: .86rem; line-height: 1.55; }
+        .bullets li + li { margin-top: .2rem; }
+        .bullets li::marker { color: var(--a2); }
+        .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .6rem; }
+        .skills h3 { font-family: 'Space Grotesk', sans-serif; font-size: .95rem; font-weight: 600; margin-bottom: .2rem; }
+
+        .edu { display: grid; gap: .6rem; }
+        .edu .card { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
+        .edu b { font-family: 'Space Grotesk', sans-serif; }
+        .edu p { font-size: .85rem; color: var(--muted); margin-top: .15rem; }
+
+        footer { text-align: center; margin-top: 3rem; font-size: .72rem; color: var(--muted); opacity: .6; }
+
+        @media (max-width: 520px) {
+            header.hero { flex-direction: column; text-align: center; }
+            .info { justify-content: center; }
+            .stats { grid-template-columns: 1fr 1fr 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+        @media print {
+            :root { --bg: #fff; --text: #111; --muted: #555; --border: #ddd; --surface: #fff; }
+            body { padding: 0; font-size: 11px; }
+            .bg, .topbar, footer { display: none; }
+            .reveal { animation: none; }
+            .card { backdrop-filter: none; break-inside: avoid; }
+            .about p, .chip { color: #222; }
+            .title, .stat b { -webkit-text-fill-color: #5b3df5; color: #5b3df5; background: none; }
+            section { margin-bottom: 1.2rem; }
+            @page { margin: 14mm; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg" aria-hidden="true"><div class="aurora"></div><div class="dots"></div></div>
+
+    <main>
+        <div class="topbar reveal">
+            <a class="btn" href="./">← Accueil</a>
+            <button class="btn" onclick="window.print()">⤓ Télécharger en PDF</button>
+        </div>
+
+        <header class="hero reveal" style="--i:1">
+            <div class="avatar-ring"><img class="avatar" src="avatar.jpg" alt="Nicolas Lescop"></div>
+            <div>
+                <h1>Nicolas Lescop</h1>
+                <p class="title">Engineering Manager &amp; Lead Dev Fullstack</p>
+                <p class="info"><span>📍 Bretagne · Full remote</span><a href="https://www.linkedin.com/in/nicolaslescop/" style="color:inherit">linkedin.com/in/nicolaslescop</a><a href="./" style="color:inherit">nlescop.fr</a></p>
+            </div>
+        </header>
+
+        <section class="reveal" style="--i:2">
+            <h2>Profil</h2>
+            <div class="card about">
+                <p>Engineering Manager et Lead Dev JavaScript fullstack chez theTribe, en full remote depuis la Bretagne. Du développeur front-end au lead fullstack, j'ai gravi chaque strate du métier en concevant, livrant et faisant grandir des produits web, et les équipes qui les construisent.</p>
+                <p>Polyvalent et technique, attaché à la pédagogie et à une vision commune au service du besoin client. Passionné par l'architecture, la performance, l'UX et l'accessibilité. Chaque jour, je partage un concept tech expliqué simplement : architecture, IA, agents de code.</p>
+            </div>
+            <div class="stats">
+                <div class="card stat"><b>15+</b><span>ans d'expérience</span></div>
+                <div class="card stat"><b>10+</b><span>ans en lead</span></div>
+                <div class="card stat"><b>4</b><span>équipes encadrées</span></div>
+            </div>
+        </section>
+
+        <section class="reveal" style="--i:3">
+            <h2>Expérience</h2>
+            <div class="timeline">
+                <article class="job job--current card">
+                    <div class="job__head"><span class="job__company">theTribe</span><span class="job__dates">2023 - aujourd'hui</span></div>
+                    <div class="role"><div class="role__title">Engineering Manager <span class="badge">Actuel</span></div><div class="role__meta">Depuis avr. 2025 · Agence digitale · Full remote</div></div>
+                    <ul class="bullets"><li>Accompagnement et montée en compétence des développeurs de l'agence</li><li>Pilotage de la qualité technique sur des projets clients web et mobile multi-stacks</li><li>Diffusion des pratiques IA et agents de code dans les équipes</li></ul>
+                    <div class="role"><div class="role__title">Lead Développeur JavaScript fullstack <span class="badge">Actuel</span></div><div class="role__meta">Depuis sept. 2023 · Nantes · Full remote</div></div>
+                    <ul class="bullets"><li>Conception et développement d'une API en architecture hexagonale (NestJS, Prisma, PostgreSQL)</li><li>Développement et maintenance d'un cluster Kubernetes (Redis, Mongo, PostgreSQL, Jitsi, Keycloak, Glitchtip, Weblate, MinIO)</li><li>Chat collaboratif (Mongo, Redis) et système de visioconférence avec Jitsi</li><li>Tunnel de paiement avec Stripe, Express et TypeORM</li><li>Back-office de gestion du personnel en Symfony / DDD, VueJS 3 et Tailwind UI</li><li>Back-office SPA avec React-Admin</li></ul>
+                    <div class="chips"><span class="chip">NestJS</span><span class="chip">Architecture hexagonale</span><span class="chip">Kubernetes</span><span class="chip">Symfony</span><span class="chip">VueJS</span><span class="chip">React-Admin</span></div>
+                </article>
+                <article class="job card">
+                    <div class="job__head"><span class="job__company">Izicamp</span><span class="job__dates">2020 - 2022</span></div>
+                    <div class="role"><div class="role__title">Lead Développeur JavaScript fullstack</div><div class="role__meta">Pornichet</div></div>
+                    <ul class="bullets"><li>Conception et développement de la V2 du site de vente de séjours izicamp.fr</li><li>Backend NodeJS / Express, frontend React, NextJS et GraphQL</li><li>Back-office SPA avec React-Admin, base de données MySQL</li><li>Infrastructure d'hébergement serverless sur AWS</li><li>Mise en place de l'agilité (Scrum, sprints, daily, kanban, rétros)</li><li>Encadrement et formation d'une équipe de 4 développeurs</li></ul>
+                    <div class="chips"><span class="chip">NodeJS</span><span class="chip">NextJS</span><span class="chip">GraphQL</span><span class="chip">AWS Serverless</span><span class="chip">Scrum</span><span class="chip">Management</span></div>
+                </article>
+                <article class="job card">
+                    <div class="job__head"><span class="job__company">Garantme</span><span class="job__dates">2018 - 2020</span></div>
+                    <div class="role"><div class="role__title">Développeur JavaScript fullstack</div><div class="role__meta">Paris</div></div>
+                    <ul class="bullets"><li>Conception et développement de la V2 du produit</li><li>Tunnel de paiement avec Stripe</li><li>Backend NodeJS / Express, frontend React, NextJS et GraphQL</li><li>Base de données MySQL, infrastructure AWS avec Terraform</li><li>Gestion d'une équipe de 4 développeurs à distance et d'un développeur junior</li></ul>
+                    <div class="chips"><span class="chip">NodeJS</span><span class="chip">React</span><span class="chip">NextJS</span><span class="chip">Stripe</span><span class="chip">Terraform</span></div>
+                </article>
+                <article class="job card">
+                    <div class="job__head"><span class="job__company">AdYouLike</span><span class="job__dates">2018</span></div>
+                    <div class="role"><div class="role__title">Développeur frontend React</div><div class="role__meta">Paris</div></div>
+                    <ul class="bullets"><li>Développement du produit au sein de l'équipe frontend de 4 personnes</li><li>Frontend avec React, Angular, Redux et RxJS</li></ul>
+                    <div class="chips"><span class="chip">React</span><span class="chip">Angular</span><span class="chip">Redux</span><span class="chip">RxJS</span></div>
+                </article>
+                <article class="job card">
+                    <div class="job__head"><span class="job__company">NEXENCE</span><span class="job__dates">2011 - 2018</span></div>
+                    <div class="role"><div class="role__title">Lead Développeur fullstack</div><div class="role__meta">Montreuil</div></div>
+                    <ul class="bullets"><li>Conception fonctionnelle et technique du produit MyCheckExperience</li><li>Choix techniques, bases de données et infrastructure scalable sur AWS (Terraform, Ansible)</li><li>Plugins OctoberCMS : emailing, événements, gestion des utilisateurs</li><li>Applications web et mobile (Angular, Backbone, React, Flux, Webpack, Sass)</li><li>Webservices Laravel REST et service de notification temps réel (NodeJS, Socket.IO)</li><li>Conception UX/UI des parcours utilisateurs et de l'appstore Nexence</li><li>Encadrement et formation d'une équipe de 4 développeurs</li></ul>
+                    <div class="chips"><span class="chip">Laravel</span><span class="chip">NodeJS</span><span class="chip">AWS</span><span class="chip">Terraform</span><span class="chip">Ansible</span><span class="chip">UX / UI</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="reveal" style="--i:4">
+            <h2>Compétences</h2>
+            <div class="skills">
+                <div class="card"><h3>Backend</h3><div class="chips"><span class="chip">NodeJS</span><span class="chip">NestJS</span><span class="chip">AdonisJS</span><span class="chip">Express</span><span class="chip">PHP</span><span class="chip">Symfony</span><span class="chip">Laravel</span><span class="chip">GraphQL</span></div></div>
+                <div class="card"><h3>Frontend</h3><div class="chips"><span class="chip">React</span><span class="chip">NextJS</span><span class="chip">Vite</span><span class="chip">React-Admin</span><span class="chip">VueJS</span><span class="chip">Angular</span><span class="chip">ES6 - ES13</span></div></div>
+                <div class="card"><h3>Infra &amp; Data</h3><div class="chips"><span class="chip">AWS</span><span class="chip">Terraform</span><span class="chip">Ansible</span><span class="chip">Kubernetes</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span></div></div>
+                <div class="card"><h3>Soft skills</h3><div class="chips"><span class="chip">Leadership &amp; management</span><span class="chip">Gestion de projet</span><span class="chip">Communication &amp; pédagogie</span><span class="chip">Vision stratégique</span><span class="chip">Conception produit</span><span class="chip">Architecture</span><span class="chip">UX &amp; accessibilité</span><span class="chip">Intelligence artificielle</span></div></div>
+            </div>
+        </section>
+
+        <section class="reveal" style="--i:5">
+            <h2>Formation</h2>
+            <div class="edu">
+                <div class="card"><div><b>Technicien du Web</b><p>Bachelor Web · CIFACOM - HETIC, Montreuil</p></div><span class="job__dates">2010 - 2012</span></div>
+                <div class="card"><div><b>BTS Infographie Multimédia</b><p>ETPA - ESMA, Toulouse</p></div><span class="job__dates">2006 - 2008</span></div>
+            </div>
+        </section>
+
+        <section class="reveal" style="--i:6">
+            <h2>Langues</h2>
+            <div class="edu">
+                <div class="card"><div><b>Français</b><p>Courant</p></div><div><b>Anglais</b><p>Intermédiaire</p></div></div>
+            </div>
+        </section>
+
+        <footer>© 2026 Nicolas Lescop · nlescop.fr</footer>
+    </main>
+</body>
+</html>
